@@ -51,7 +51,7 @@ Route::post('v1/bale/webhook', [BaleController::class, 'webhook'])
 Route::get('schools/slug/{slug}', [SchoolController::class, 'getBySlug']);
 
 Route::prefix('auth')->group(function () {
-    Route::post('login', [AuthController::class, 'login']);
+    Route::post('login', [AuthController::class, 'login'])->name('login');
 
     Route::middleware('auth:sanctum')->group(function () {
         Route::post('logout', [AuthController::class, 'logout']);

@@ -425,7 +425,7 @@ class ExamService
                 'question_number' => $answerKey['question_number'],
                 'number_of_choices' => $answerKey['number_of_choices'] ?? 4,
                 'correct_option' => $answerKey['correct_option'],
-                'weight' => $answerKey['weight'] ?? 0,
+                'weight' => ($answerKey['weight'] ?? '') === '' ? 1.0 : $answerKey['weight'],
                 'has_negative_mark' => $answerKey['has_negative_mark'] ?? false,
                 'is_active' => $answerKey['is_active'] ?? true,
             ]);
